@@ -1,6 +1,7 @@
 name: Build patched Termux API release
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - fix/socket-listener-long-extra
