@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!DOCTYPE resources [
-    <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux">
-    <!ENTITY TERMUX_API_APP_NAME "Termux:API">
-    <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/com.termux/files/usr">
+    <!ENTITY TERMUX_PACKAGE_NAME "io.trmx.tl">
+    <!ENTITY TERMUX_APP_NAME "Trmx Launcher">
+    <!ENTITY TERMUX_API_APP_NAME "Trmx:API">
+    <!ENTITY TERMUX_PREFIX_DIR_PATH "/data/data/io.trmx.tl/files/usr">
     ]>
 
 <resources>
     <string name="app_name">&TERMUX_API_APP_NAME;</string>
     <string name="share_file_chooser_title">Share with</string>
     <string name="grant_permission">Grant permission</string>
-    <string name="keep_alive_service">This service keeps Termux:API running in the background for faster startup of termux-* commands.</string>
+    <string name="keep_alive_service">This service keeps &TERMUX_API_APP_NAME; running in the background for faster startup of termux-* commands.</string>
     <string name="permission_description">This app needs the following permission(s):\n</string>
 
     <string name="plugin_info">&TERMUX_API_APP_NAME; is a plugin app for the &TERMUX_APP_NAME; app

@@ -142,7 +142,7 @@
         <!-- If you see "Unresolved package" errors for ReportActivity with manifest placeholder,
              ignore it. Android Studio linter is broken and correct package name will be used at build time. -->
         <activity
-            android:name="${TERMUX_PACKAGE_NAME}.shared.activities.ReportActivity"
+            android:name="com.termux.shared.activities.ReportActivity"
             android:exported="false"
             android:documentLaunchMode="intoExisting"
             android:theme="@style/Theme.MarkdownViewActivity.DayNight"
@@ -162,8 +162,15 @@
         <receiver android:name=".TermuxApiReceiver"
             android:exported="false" />
 
+        <!-- The termux-api package names these two "<this app>/.Name", and the dot stands for the
+             application id, not for the package the classes are in. -->
+        <receiver android:name="io.trmx.tl.api.TermuxApiReceiver"
+            android:exported="false" />
+        <service android:name="io.trmx.tl.api.KeepAliveService"
+            android:exported="false" />
+
         <receiver
-            android:name="${TERMUX_PACKAGE_NAME}.shared.activities.ReportActivity$ReportActivityBroadcastReceiver"
+            android:name="com.termux.shared.activities.ReportActivity$ReportActivityBroadcastReceiver"
             android:exported="false"
             tools:ignore="MissingClass" />
 

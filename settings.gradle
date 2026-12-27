@@ -1,1 +1,9 @@
 include ':app'
+
+// termux-shared comes from the launcher's trmx-edition branch, checked out as termux-launcher beside
+// this repository: its TermuxConstants name io.trmx.tl.
+includeBuild('../termux-launcher') {
+    dependencySubstitution {
+        substitute module('com.termux.launcher:termux-shared:0.118.0') using project(':termux-shared')
+    }
+}
