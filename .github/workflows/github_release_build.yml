@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Tag to create the release under (e.g. trmx-v0.53.2)'
+        description: 'Tag to release, pushed on this branch first (e.g. trmx-v0.53.2)'
         required: true
+      dry_run:
+        description: 'Build and check only: the APK is kept with the run, no tag or release is made'
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -30,7 +34,7 @@ jobs:
         run: |
           git clone --depth 1 --branch trmx-edition "https://github.com/${GITHUB_REPOSITORY_OWNER}/termux-launcher.git" ../termux-launcher
 
-      - name: Build and release
+      - name: Build
         shell: bash
         run: |
           set -e
@@ -51,9 +55,28 @@ jobs:
           fi
           (cd "$APK_DIR_PATH"; sha256sum "${APK_BASENAME_PREFIX}.apk" > checksums-sha256.txt)
 
+          # Used by the steps below
+          echo "APK_DIR_PATH=$APK_DIR_PATH" >> "$GITHUB_ENV"
+          echo "APK_PATH=$APK_DIR_PATH/${APK_BASENAME_PREFIX}.apk" >> "$GITHUB_ENV"
+
+      - name: Keep the APK with a dry run
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run
+          path: |
+            ${{ env.APK_PATH }}
+            ${{ env.APK_DIR_PATH }}/checksums-sha256.txt
+
+      - name: Publish the release
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          # Without a pushed tag GitHub would make one on master, which is another edition's code.
           gh release create "$RELEASE_TAG" \
+            --verify-tag \
             --latest=false \
             --title "$RELEASE_TAG" \
             --notes "Termux:API for the Trmx edition of Termux Launcher (io.trmx.tl.api). A release build signed with the shared testkey, so it installs beside the trmx-edition launcher builds published from PickleHik3/termux-launcher." \
-            "$APK_DIR_PATH/${APK_BASENAME_PREFIX}.apk" \
+            "$APK_PATH" \
             "$APK_DIR_PATH/checksums-sha256.txt"
