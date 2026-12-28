@@ -7,7 +7,7 @@
     android:viewportHeight="108">
 
     <!-- Adaptive foreground: Termux:API companion mark — curly braces with a
-         center dot, in the launcher's gradient stroke language. Keep the mark
+         x in the middle, in the launcher's gradient stroke language. Keep the mark
          inside the ~66dp safe zone so no mask (circle/squircle/rounded) clips
          the braces. The art is authored full-bleed in a 108 viewport, so scale
          it down about center. Keep in sync with non-adaptive ic_launcher.xml. -->
@@ -52,10 +52,13 @@
             </aapt:attr>
         </path>
 
-        <!-- center dot -->
+        <!-- the x, as on the launcher's icon -->
         <path
-            android:pathData="M48.4,53 a5.6,5.6 0 1 0 11.2,0 a5.6,5.6 0 1 0 -11.2,0 Z">
-            <aapt:attr name="android:fillColor">
+            android:pathData="M47,46 L61,60 M61,46 L47,60"
+            android:strokeWidth="7.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
                 <gradient
                     android:type="linear"
                     android:startX="20" android:startY="18"
