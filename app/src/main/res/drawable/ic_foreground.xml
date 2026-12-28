@@ -6,7 +6,7 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Adaptive foreground: Termux:API companion mark — curly braces with a
+    <!-- Adaptive foreground: Termux:API companion mark — curly braces with an
          x in the middle, in the launcher's gradient stroke language. Keep the mark
          inside the ~66dp safe zone so no mask (circle/squircle/rounded) clips
          the braces. The art is authored full-bleed in a 108 viewport, so scale
