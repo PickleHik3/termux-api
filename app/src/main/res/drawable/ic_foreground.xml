@@ -10,7 +10,7 @@
          x in the middle, in the launcher's gradient stroke language. Keep the mark
          inside the ~66dp safe zone so no mask (circle/squircle/rounded) clips
          the braces. The art is authored full-bleed in a 108 viewport, so scale
-         it down about center. Keep in sync with non-adaptive ic_launcher.xml. -->
+         it down about center. -->
     <group
         android:name="mark"
         android:pivotX="54"
@@ -52,7 +52,7 @@
             </aapt:attr>
         </path>
 
-        <!-- the Trmx edition's x, as on its launcher's icon -->
+        <!-- the x, as on the launcher's icon -->
         <path
             android:pathData="M47,46 L61,60 M61,46 L47,60"
             android:strokeWidth="7.5"
