@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          # The release build type: not debuggable, signed with the shared test key (app/build.gradle).
+          # The release build type: not debuggable, signed with the test key here and with the release key below.
           APK_DIR_PATH="./app/build/outputs/apk/release"
           APK_VERSION_TAG="${RELEASE_TAG}+github.release"
           APK_BASENAME_PREFIX="termux-api-trmx-app_$APK_VERSION_TAG"
@@ -53,11 +53,23 @@ jobs:
             echo "Built APK is debuggable: ${APK_BASENAME_PREFIX}.apk" >&2
             exit 1
           fi
-          (cd "$APK_DIR_PATH"; sha256sum "${APK_BASENAME_PREFIX}.apk" > checksums-sha256.txt)
 
           # Used by the steps below
           echo "APK_DIR_PATH=$APK_DIR_PATH" >> "$GITHUB_ENV"
           echo "APK_PATH=$APK_DIR_PATH/${APK_BASENAME_PREFIX}.apk" >> "$GITHUB_ENV"
+
+      - name: Sign with the release key
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+          # An add-on has to carry the launcher's key, so the launcher's repository holds the lineage and
+          # the script (its ADR 0088). Until the lineage is there, the APK keeps the test key.
+          git clone -q --depth 1 --branch v2-redesign "https://github.com/${GITHUB_REPOSITORY_OWNER}/termux-launcher.git" "$RUNNER_TEMP/launcher"
+          "$RUNNER_TEMP/launcher/scripts/sign-apk.sh" --edition trmx "$APK_PATH"
+          (cd "$APK_DIR_PATH"; sha256sum "$(basename "$APK_PATH")" > checksums-sha256.txt; cat checksums-sha256.txt)
 
       - name: Keep the APK with a dry run
         if: ${{ inputs.dry_run }}
@@ -77,6 +89,6 @@ jobs:
             --verify-tag \
             --latest=false \
             --title "$RELEASE_TAG" \
-            --notes "Termux:API for the Trmx edition of Termux Launcher (io.trmx.tl.api). A release build signed with the shared testkey, so it installs beside the trmx-edition launcher builds published from PickleHik3/termux-launcher." \
+            --notes "Termux:API for the Trmx edition of Termux Launcher (io.trmx.tl.api). A release build signed with the launcher's key, so it installs beside the trmx-edition launcher builds published from PickleHik3/termux-launcher." \
             "$APK_PATH" \
             "$APK_DIR_PATH/checksums-sha256.txt"
